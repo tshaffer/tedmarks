@@ -43,8 +43,18 @@ targets:
       path: Tedmarks/Resources/Info.plist
       properties:
         CFBundleDisplayName: Tedmarks
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleIconName: AppIcon
+        ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # iPad must allow every orientation (App Store Connect rejects the upload otherwise).
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         NSSupportsLiveActivities: true
         TedmarksAPIBaseURL: $(TEDMARKS_API_BASE_URL)
         TedmarksAPIKey: $(TEDMARKS_API_KEY)
@@ -85,6 +95,8 @@ targets:
       path: TedmarksWidgets/Info.plist
       properties:
         CFBundleDisplayName: Tedmarks Widgets
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
